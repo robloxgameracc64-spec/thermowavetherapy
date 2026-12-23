@@ -11,7 +11,7 @@ that points at it through an ngrok tunnel.
 | `site/` | The mirrored Quasar front-end. Served as-is. |
 | `tools/serve.mjs` | Node server: static files + `/api/*` proxy + `/ws/` Wisp tunnel to upstream. |
 | `start.ps1` / `start.bat` | Starts `serve.mjs` and exposes it with `ngrok`. |
-| `embed.json` | Public tunnel URL; `start.ps1` reads it for the ngrok `--url` host. |
+| `embed.json` | Public tunnel URL (reference copy; `sites-embed.html` and `start.ps1` hardcode the same host). |
 | `sites-embed.html` | Paste this whole file into Google Sites: Insert -> Embed -> Embed code. Points at `https://splice-arrogance-spider.ngrok-free.dev`. |
 | `embed-test.html` | Local mock of the Sites iframe for testing `sites-embed.html`. |
 
