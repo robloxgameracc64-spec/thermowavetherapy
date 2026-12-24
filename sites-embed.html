@@ -239,12 +239,33 @@
           const vendorCss = fixCss(vendorCssRes.value);
           const appCss = fixCss(appCssRes.value);
 
+          const proxyGuard =
+            `(()=>{` +
+            `let last=0,el=null,t=null;` +
+            `const notify=()=>{` +
+            `const now=Date.now();if(now-last<4000)return;last=now;` +
+            `if(!el){` +
+            `el=document.createElement("div");` +
+            `el.setAttribute("role","alert");` +
+            `el.style.cssText="position:fixed;bottom:16px;right:16px;z-index:2147483647;max-width:340px;padding:11px 14px;border-radius:10px;background:#181825;border:1px solid #45475a;color:#cdd6f4;font:12px/1.4 Inter,system-ui,sans-serif;box-shadow:0 10px 28px rgba(0,0,0,.45);display:flex;align-items:flex-start;gap:9px;";` +
+            `el.innerHTML='<span style="width:7px;height:7px;border-radius:999px;background:#fab387;margin-top:5px;flex:none"></span><div><div style="font-weight:600;margin-bottom:2px">proxy unavailable</div><div style="color:#a6adc8">proxy doesnt work in this embed rn. games, music and stuff still work tho</div></div>';` +
+            `document.body.appendChild(el);` +
+            `}else{el.style.display="flex";}` +
+            `clearTimeout(t);t=setTimeout(()=>{if(el)el.style.display="none";},4500);` +
+            `};` +
+            `window.__showProxyUnavailable=notify;` +
+            `if(navigator.serviceWorker){` +
+            `navigator.serviceWorker.register=()=>{notify();return Promise.reject(new Error("proxy unavailable"));};` +
+            `}` +
+            `})();`;
+
           const bootConfig =
             `<script>` +
             `window.__SVG_API_BASE__=${JSON.stringify(API_BASE)};` +
             `window.__SVG_BUILD__=true;` +
             `window.__SVG_WISP_SERVERS__=${JSON.stringify([WISP_URL])};` +
             `window.$quasarWisp=${JSON.stringify(WISP_URL)};` +
+            proxyGuard +
             `<\/script>`;
 
           const doc = htmlRes.value
