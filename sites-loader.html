@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>thermowavetherapy</title>
+    <style>
+      html, body { margin: 0; min-height: 100%; background: #11111b; }
+      body { display: grid; place-items: center; color: #a6adc8; font: 12px/1.5 system-ui, sans-serif; }
+      .boot { display: grid; justify-items: center; gap: 10px; padding: 32px 20px; text-align: center; }
+      .dots { display: flex; gap: 5px; }
+      .dots i { width: 8px; height: 8px; border-radius: 2px; background: #cba6f7; animation: b 1s ease-in-out infinite; }
+      .dots i:nth-child(2) { background: #89b4fa; animation-delay: .12s; }
+      .dots i:nth-child(3) { background: #fab387; animation-delay: .24s; }
+      @keyframes b { 50% { opacity: .35; transform: translateY(-4px); } }
+      a { color: #cba6f7; }
+    </style>
+  </head>
+  <body>
+    <div class="boot" id="boot">
+      <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div id="msg">loading latest thermowavetherapy…</div>
+    </div>
+    <script>
+      /*
+       * Permanent Google Sites loader. Paste this ONCE in Sites:
+       * Insert -> Embed -> Embed code. Never needs repasting — it always
+       * pulls the latest sites-embed.html from main on GitHub.
+       */
+      (async () => {
+        const URL = "https://raw.githubusercontent.com/robloxgameracc64-spec/thermowavetherapy/main/sites-embed.html";
+        try {
+          const res = await fetch(URL + "?t=" + Date.now(), { cache: "no-store" });
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          const html = await res.text();
+          document.open();
+          document.write(html);
+          document.close();
+        } catch (err) {
+          document.getElementById("msg").innerHTML =
+            "could not load embed (" + String(err.message || err) + "). " +
+            '<a href="https://github.com/robloxgameracc64-spec/thermowavetherapy" target="_blank" rel="noopener">repo</a>';
+        }
+      })();
+    </script>
+  </body>
+</html>
