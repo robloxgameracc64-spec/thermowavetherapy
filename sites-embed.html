@@ -241,21 +241,26 @@
 
           const proxyGuard =
             `(()=>{` +
-            `let last=0,el=null,t=null;` +
+            `let last=0,el=null,t=null,interacted=false;` +
+            `const mark=()=>{interacted=true;};` +
+            `window.addEventListener("pointerdown",mark,{capture:true,passive:true});` +
+            `window.addEventListener("keydown",mark,{capture:true,passive:true});` +
+            `const hide=()=>{clearTimeout(t);if(el)el.style.display="none";};` +
             `const notify=()=>{` +
             `const now=Date.now();if(now-last<4000)return;last=now;` +
             `if(!el){` +
             `el=document.createElement("div");` +
             `el.setAttribute("role","alert");` +
-            `el.style.cssText="position:fixed;bottom:16px;right:16px;z-index:2147483647;max-width:340px;padding:11px 14px;border-radius:10px;background:#181825;border:1px solid #45475a;color:#cdd6f4;font:12px/1.4 Inter,system-ui,sans-serif;box-shadow:0 10px 28px rgba(0,0,0,.45);display:flex;align-items:flex-start;gap:9px;";` +
-            `el.innerHTML='<span style="width:7px;height:7px;border-radius:999px;background:#fab387;margin-top:5px;flex:none"></span><div><div style="font-weight:600;margin-bottom:2px">proxy unavailable</div><div style="color:#a6adc8">proxy doesnt work in this embed rn. games, music and stuff still work tho</div></div>';` +
+            `el.style.cssText="position:fixed;bottom:16px;right:16px;z-index:2147483647;max-width:340px;padding:11px 12px 11px 14px;border-radius:10px;background:#181825;border:1px solid #45475a;color:#cdd6f4;font:12px/1.4 Inter,system-ui,sans-serif;box-shadow:0 10px 28px rgba(0,0,0,.45);display:flex;align-items:flex-start;gap:9px;";` +
+            `el.innerHTML='<span style="width:7px;height:7px;border-radius:999px;background:#fab387;margin-top:5px;flex:none"></span><div style="flex:1"><div style="font-weight:600;margin-bottom:2px">proxy unavailable</div><div style="color:#a6adc8">proxy doesnt work in this embed rn. games, music and stuff still work tho</div></div><button type="button" aria-label="Dismiss notification" style="appearance:none;border:0;background:transparent;color:#a6adc8;font:500 16px/1 system-ui,sans-serif;padding:0 4px;border-radius:6px;cursor:pointer;flex:none">×</button>';` +
+            `el.querySelector("button").addEventListener("click",hide);` +
             `document.body.appendChild(el);` +
             `}else{el.style.display="flex";}` +
-            `clearTimeout(t);t=setTimeout(()=>{if(el)el.style.display="none";},4500);` +
+            `clearTimeout(t);t=setTimeout(hide,6000);` +
             `};` +
             `window.__showProxyUnavailable=notify;` +
             `if(navigator.serviceWorker){` +
-            `navigator.serviceWorker.register=()=>{notify();return Promise.reject(new Error("proxy unavailable"));};` +
+            `navigator.serviceWorker.register=()=>{if(interacted)notify();return Promise.reject(new Error("proxy unavailable"));};` +
             `}` +
             `})();`;
 
