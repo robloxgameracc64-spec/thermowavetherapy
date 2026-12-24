@@ -138,7 +138,7 @@
       (async () => {
         const USER = "robloxgameracc64-spec";
         const REPO = "thermowavetherapy";
-        const PIN = "cd39a0c3cb974cf1e31fc4b7d93f8a2c3f82ce52";
+        const PIN = "fe009ae98270607b2959f7736d103913f1755398";
         const FALLBACK = "main";
         const API_BASE = "https://thermowavetherapy.com";
         const WISP_URL = "wss://thermowavetherapy.com/ws/";
@@ -192,12 +192,12 @@
         const jsBlob = (code) => URL.createObjectURL(new Blob([code], { type: "text/javascript" }));
 
         const CHUNKS = [
-          "vendor-modules-Cmj3B2Nw-88c2117f.js",
-          "builtins-zQFlI-9B-88c2117f.js",
-          "vendor-dashjs-Ckyktvx3-88c2117f.js",
-          "vendor-epoxy-transport-Bk2wQKaM-88c2117f.js",
-          "vendor-hls.js-BqrB_p37-88c2117f.js",
-          "vendor-libcurl-transport-Ci9pJg77-88c2117f.js",
+          "vendor-modules-D9iB5YbR-3e4f949b.js",
+          "builtins-zQFlI-9B-3e4f949b.js",
+          "vendor-dashjs-Ckyktvx3-3e4f949b.js",
+          "vendor-epoxy-transport-Bk2wQKaM-3e4f949b.js",
+          "vendor-hls.js-BqrB_p37-3e4f949b.js",
+          "vendor-libcurl-transport-Ci9pJg77-3e4f949b.js",
         ];
 
         try {
@@ -211,11 +211,11 @@
             ...chunkRes
           ] = await Promise.all([
             fetchFirst("site/index.html", text),
-            fetchFirst("site/assets/vendor-modules-Cp579UoJ-88c2117f.css", text),
-            fetchFirst("site/assets/index-8pKmGcdq-88c2117f.css", text),
-            fetchFirst("site/6f13f6/edd6bbdd.js", text),
-            fetchFirst("site/4f9db4/ba6e5329.js", text),
-            fetchFirst("site/assets/index-CVOLH_4_-88c2117f.js", text),
+            fetchFirst("site/assets/vendor-modules-Cp579UoJ-3e4f949b.css", text),
+            fetchFirst("site/assets/index-DSF6H0x9-3e4f949b.css", text),
+            fetchFirst("site/d436f4/3193c909.js", text),
+            fetchFirst("site/c44576/6088594a.js", text),
+            fetchFirst("site/assets/index-CmlwsMCg-3e4f949b.js", text),
             ...CHUNKS.map((name) => fetchFirst("site/assets/" + name, text)),
           ]);
 
@@ -272,23 +272,23 @@
             .replace(/<link rel="modulepreload"[^>]*>/g, "")
             .replace(/<link rel="icon"[^>]*>/g, `<link rel="icon" href="${RAW}site/favicon.svg" type="image/svg+xml"/>`)
             .replace(
-              /<link rel="stylesheet"[^>]*vendor-modules-Cp579UoJ-88c2117f\.css"[^>]*\/?>/i,
+              /<link rel="stylesheet"[^>]*vendor-modules-Cp579UoJ-3e4f949b\.css"[^>]*\/?>/i,
               `<style>${vendorCss}</style>`
             )
             .replace(
-              /<link rel="stylesheet"[^>]*index-8pKmGcdq-88c2117f\.css"[^>]*\/?>/i,
+              /<link rel="stylesheet"[^>]*index-DSF6H0x9-3e4f949b\.css"[^>]*\/?>/i,
               `<style>${appCss}</style>`
             )
             .replace(
-              /<script src="\/6f13f6\/edd6bbdd\.js"><\/script>/i,
+              /<script src="\/d436f4\/3193c909\.js"><\/script>/i,
               `${bootConfig}<script src="${classic1Url}"><\/script>`
             )
             .replace(
-              /<script src="\/4f9db4\/ba6e5329\.js"><\/script>/i,
+              /<script src="\/c44576\/6088594a\.js"><\/script>/i,
               `<script src="${classic2Url}"><\/script>`
             )
             .replace(
-              /<script type="module"[^>]*index-CVOLH_4_-88c2117f\.js"><\/script>/i,
+              /<script type="module"[^>]*index-CmlwsMCg-3e4f949b\.js"><\/script>/i,
               `<script type="module" src="${entryUrl}"><\/script>`
             );
 
